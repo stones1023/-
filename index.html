@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>罗磊 · 个人作品集 2024-2026</title>
+<style>
+/* ===== Reset & Base ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  /* 色彩取自封面照：远山青 + 暖金 + 雾米 */
+  --bg: #ece8db;            /* 米色宣纸底 */
+  --bg-2: #f3efe3;          /* 略浅的米 */
+  --bg-card: #f7f3e8;       /* 卡片底：暖米 */
+  --bg-card-hover: #f1ece0;
+  --ink: #1f2924;           /* 主文字：墨青 */
+  --ink-2: #4a5852;         /* 次文字 */
+  --ink-dim: #7a847c;       /* 弱化文字 */
+  --ink-faint: #a8aea5;
+  --sage: #4a5d4d;          /* 远山青，主点缀 */
+  --sage-deep: #2f3e34;     /* 深松 */
+  --sage-mist: #8aa085;     /* 雾青 */
+  --gold: #b08945;          /* 暖金，强调色 */
+  --gold-dim: #8a6a32;
+  --border: rgba(31, 41, 36, 0.10);
+  --border-hover: rgba(74, 93, 77, 0.45);
+  --serif: 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+  --sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+}
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.7;
+  overflow-x: hidden;
+  position: relative;
+}
+/* 极淡的远山水墨纹理 + 微弱暖光（取代胶片颗粒） */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(138,160,133,0.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 100%, rgba(176,137,69,0.08) 0%, transparent 55%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.3  0 0 0 0 0.35  0 0 0 0 0.3  0 0 0 0.04 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: cover, cover, 400px 400px;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; height: auto; }
+.section, .hero, .nav, .footer { position: relative; z-index: 1; }
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--sage); border-radius: 3px; }
+
+/* ===== Navigation ===== */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 3rem;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background 0.4s ease, border-color 0.4s ease;
+}
+/* 默认（位于 Hero 之上）：米白字 + 透明背景 */
+.nav-logo { font-family: var(--serif); font-size: 1.1rem; color: #f5efe0; letter-spacing: 2px; transition: color 0.4s; text-shadow: 0 1px 8px rgba(0,0,0,0.4); }
+.nav-links { display: flex; gap: 2rem; }
+.nav-links a {
+  font-size: 0.88rem; color: #f5efe0; letter-spacing: 1px;
+  transition: color 0.4s, text-shadow 0.4s; position: relative;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 1px;
+  background: var(--gold); transform: scaleX(0); transition: transform 0.3s;
+}
+.nav-links a:hover::after { transform: scaleX(1); }
+/* 滚过 Hero 后：墨青字 + 米色背景 */
+.nav.scrolled {
+  background: rgba(236, 232, 219, 0.95);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+}
+.nav.scrolled .nav-logo { color: var(--sage-deep); text-shadow: none; }
+.nav.scrolled .nav-links a { color: var(--ink-2); text-shadow: none; }
+.nav.scrolled .nav-links a:hover { color: var(--sage-deep); }
+.nav.scrolled .nav-links a::after { background: var(--sage); }
+
+/* ===== Hero — 封面全屏照片 ===== */
+/* ===== Hero — PPT 封面照全屏 ===== */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hero-photo {
+  position: absolute; inset: 0; z-index: -2;
+  background-image: url('images/slide1_bg.jpg');
+  background-size: cover;
+  background-position: center 40%;
+  /* 不再压暗：保持封面照原本的水墨青绿氛围 */
+}
+.hero-mask {
+  position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(ellipse at center, transparent 35%, rgba(0, 0, 0, 0.45) 95%),
+    linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.05) 30%, rgba(0,0,0,0.55) 100%);
+}
+.hero-inner {
+  position: relative; z-index: 1; text-align: center; padding: 0 2rem;
+  max-width: 900px;
+}
+.hero-tag {
+  font-size: 0.78rem; letter-spacing: 8px; color: #f5efe0;
+  text-transform: uppercase; margin-bottom: 2rem;
+  display: inline-block; padding-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(245, 239, 224, 0.5);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(3.5rem, 11vw, 8rem);
+  font-weight: 300; letter-spacing: 12px;
+  color: #ffffff;
+  line-height: 1.05;
+  text-shadow: 0 4px 40px rgba(0, 0, 0, 0.5);
+  margin-bottom: 1.2rem;
+  text-align: center;
+  width: 100%;
+}
+.hero h1 .accent { color: var(--gold); font-style: italic; }
+.hero-sub {
+  font-family: var(--serif); font-size: clamp(1.4rem, 2.6vw, 1.8rem);
+  color: #faf5e8; letter-spacing: 8px;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.55);
+  margin-bottom: 0.5rem;
+  font-weight: 300;
+}
+.hero-meta {
+  font-size: clamp(0.95rem, 1.6vw, 1.1rem); letter-spacing: 5px;
+  color: #f5efe0; margin-top: 0.8rem;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+}
+.hero-line {
+  width: 1px; height: 70px;
+  background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+  margin: 2.5rem auto 1rem;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+.scroll-hint {
+  font-size: 0.7rem; letter-spacing: 4px; color: #d9d2bd;
+}
+.hero-corner {
+  position: absolute; width: 28px; height: 28px;
+  border: 1px solid var(--gold); opacity: 0.7;
+}
+.hero-corner.tl { top: 6rem; left: 2rem; border-right: none; border-bottom: none; }
+.hero-corner.tr { top: 6rem; right: 2rem; border-left: none; border-bottom: none; }
+.hero-corner.bl { bottom: 2rem; left: 2rem; border-right: none; border-top: none; }
+.hero-corner.br { bottom: 2rem; right: 2rem; border-left: none; border-top: none; }
+.hero-side {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  writing-mode: vertical-rl; text-orientation: mixed;
+  font-family: var(--serif); font-size: 0.7rem;
+  letter-spacing: 6px; color: #d9d2bd;
+}
+.hero-side.l { left: 2rem; }
+.hero-side.r { right: 2rem; }
+
+/* ===== Section Common ===== */
+.section { padding: 6rem 3rem; max-width: 1400px; margin: 0 auto; }
+.section-label {
+  display: flex; align-items: center; gap: 1rem; margin-bottom: 3rem;
+}
+.section-num {
+  font-family: var(--serif); font-size: 2.5rem; color: var(--sage);
+  font-weight: 300;
+}
+.section-title {
+  font-family: var(--serif); font-size: 1.8rem; color: var(--ink);
+  letter-spacing: 2px;
+}
+.section-line { flex: 1; height: 1px; background: var(--border); }
+.section-line::after {
+  content: ''; display: block; width: 60px; height: 1px; background: var(--sage);
+}
+
+/* ===== About ===== */
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; align-items: start;
+}
+.about-photo {
+  position: relative; border-radius: 4px; overflow: hidden;
+  aspect-ratio: 4/3;
+  box-shadow: 0 8px 32px rgba(47, 62, 52, 0.12);
+}
+.about-photo img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.95); }
+.about-photo::after {
+  content: ''; position: absolute; inset: 0; border: 1px solid var(--sage);
+  border-radius: 4px; opacity: 0.35; pointer-events: none;
+}
+.about-name {
+  font-family: var(--serif); font-size: 2.5rem; color: var(--ink);
+  margin-bottom: 0.5rem; letter-spacing: 4px;
+}
+.about-name .slash { color: var(--sage); }
+.about-info { margin-bottom: 2rem; }
+.about-info-item {
+  font-size: 0.95rem; color: var(--ink-2); padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.about-info-item .label { color: var(--sage); font-size: 0.8rem; min-width: 60px; letter-spacing: 1px; }
+.about-overview { margin-top: 2rem; }
+.about-overview-title {
+  font-family: var(--serif); font-size: 1.1rem; color: var(--sage-deep);
+  margin-bottom: 1rem; letter-spacing: 2px;
+}
+.about-overview-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+}
+.overview-card {
+  background: linear-gradient(160deg, var(--bg-card) 0%, var(--bg-2) 100%);
+  border: 1px solid var(--border); border-radius: 6px;
+  padding: 1.5rem; transition: all 0.4s;
+  position: relative; overflow: hidden;
+  box-shadow: 0 2px 12px rgba(47, 62, 52, 0.04);
+}
+.overview-card::before {
+  content: ''; position: absolute; top: 0; left: 0; width: 24px; height: 2px;
+  background: var(--sage); transition: width 0.4s;
+}
+.overview-card:hover::before { width: 100%; }
+.overview-card:hover { border-color: var(--border-hover); background: var(--bg-card-hover); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(47, 62, 52, 0.1); }
+.overview-card-num { font-family: var(--serif); font-size: 0.8rem; color: var(--gold); margin-bottom: 0.8rem; letter-spacing: 2px; }
+.overview-card-title { font-size: 0.95rem; color: var(--ink); margin-bottom: 0.8rem; font-weight: 500; }
+.overview-card-list { font-size: 0.82rem; color: var(--ink-2); line-height: 1.8; }
+.overview-card-list .item { display: block; }
+
+/* ===== Work Card (Drama) ===== */
+.work {
+  margin-bottom: 5rem; scroll-margin-top: 80px;
+}
+.work-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;
+}
+.work-title {
+  font-family: var(--serif); font-size: 1.5rem; color: var(--ink);
+  letter-spacing: 1px; line-height: 1.4;
+}
+.work-meta {
+  display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 0.6rem;
+}
+.tag {
+  font-size: 0.72rem; padding: 0.25rem 0.7rem; border-radius: 20px;
+  letter-spacing: 1px;
+}
+.tag-hot { background: rgba(176, 137, 69, 0.12); color: var(--gold); border: 1px solid rgba(176, 137, 69, 0.35); }
+.tag-type { background: rgba(74, 93, 77, 0.08); color: var(--ink-2); border: 1px solid var(--border); }
+.tag-platform { background: rgba(74, 93, 77, 0.08); color: var(--ink-2); border: 1px solid var(--border); }
+
+.work-body {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;
+}
+@media (min-width: 1100px) {
+  .work-body { gap: 4rem; }
+}
+.work-cover {
+  max-width: 420px;
+  width: 100%;
+  margin-left: auto;
+}
+.work-story-label {
+  font-family: var(--serif); font-size: 1rem; color: var(--sage-deep);
+  margin-bottom: 1rem; letter-spacing: 2px;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.work-story-label::before {
+  content: ''; width: 20px; height: 1px; background: var(--sage);
+}
+.work-story {
+  font-size: 1rem; color: var(--ink-2); line-height: 1.9;
+  text-align: justify;
+}
+.work-cover {
+  border-radius: 6px; overflow: hidden; border: 1px solid var(--border);
+  aspect-ratio: 3/4;
+  position: relative;
+  box-shadow: 0 6px 24px rgba(47, 62, 52, 0.12);
+}
+.work-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s ease; }
+.work:hover .work-cover img { transform: scale(1.04); }
+.work-cover::before, .work-cover::after {
+  content: ''; position: absolute; width: 14px; height: 14px;
+  border: 1px solid var(--sage); opacity: 0;
+  transition: opacity 0.4s; z-index: 2;
+}
+.work-cover::before { top: 8px; left: 8px; border-right: none; border-bottom: none; }
+.work-cover::after  { bottom: 8px; right: 8px; border-left: none; border-top: none; }
+.work:hover .work-cover::before, .work:hover .work-cover::after { opacity: 0.7; }
+
+.work-link {
+  margin-top: 1rem; font-size: 0.78rem; color: var(--ink-dim);
+  word-break: break-all;
+}
+.work-link a { color: var(--sage); transition: color 0.3s; }
+.work-link a:hover { color: var(--sage-deep); }
+
+/* ===== Asset Gallery ===== */
+.asset-section { margin-top: 2.5rem; }
+.asset-title {
+  font-family: var(--serif); font-size: 1rem; color: var(--sage-deep);
+  margin-bottom: 1.5rem; letter-spacing: 2px;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.asset-title::before {
+  content: ''; width: 20px; height: 1px; background: var(--sage);
+}
+.asset-grid {
+  display: grid; gap: 1.2rem;
+}
+.asset-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.asset-grid.cols-5 { grid-template-columns: repeat(5, 1fr); }
+.asset-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.asset-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.asset-item {
+  position: relative; border-radius: 6px; overflow: hidden;
+  border: 1px solid var(--border); background: var(--bg-card);
+  transition: all 0.3s;
+  box-shadow: 0 2px 8px rgba(47, 62, 52, 0.06);
+}
+.asset-item:hover { border-color: var(--border-hover); transform: translateY(-3px); box-shadow: 0 8px 20px rgba(47, 62, 52, 0.12); }
+.asset-item img { width: 100%; height: 100%; object-fit: cover; }
+.asset-item .label {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 0.6rem 0.8rem; font-size: 0.72rem; color: #f3efe3;
+  background: linear-gradient(transparent, rgba(8, 12, 10, 0.85));
+  letter-spacing: 1px;
+}
+
+/* ===== Stills Gallery ===== */
+.stills-grid {
+  display: grid; gap: 1rem;
+}
+.stills-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.stills-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.still-item {
+  border-radius: 6px; overflow: hidden; border: 1px solid var(--border);
+  transition: all 0.3s;
+  box-shadow: 0 2px 8px rgba(47, 62, 52, 0.06);
+}
+.still-item:hover { border-color: var(--border-hover); box-shadow: 0 6px 16px rgba(47, 62, 52, 0.12); }
+.still-item img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ===== Production Notes ===== */
+.prod-notes {
+  background: linear-gradient(160deg, var(--bg-card) 0%, var(--bg-2) 100%);
+  border: 1px solid var(--border); border-radius: 8px;
+  padding: 2rem; margin-top: 2rem;
+  box-shadow: 0 2px 12px rgba(47, 62, 52, 0.04);
+}
+.prod-notes p {
+  font-size: 0.88rem; color: var(--ink-2); line-height: 1.9;
+  margin-bottom: 1rem; text-align: justify;
+}
+.prod-notes p:last-child { margin-bottom: 0; }
+.prod-notes strong { color: var(--sage-deep); font-weight: 500; }
+
+/* ===== Photography ===== */
+.photo-section { margin-bottom: 4rem; scroll-margin-top: 80px; }
+.photo-header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+.photo-title {
+  font-family: var(--serif); font-size: 1.3rem; color: var(--ink); letter-spacing: 2px;
+}
+.photo-meta { font-size: 0.8rem; color: var(--ink-dim); letter-spacing: 1px; font-family: var(--serif); }
+.photo-frame {
+  border-radius: 8px; overflow: hidden; border: 1px solid var(--border);
+  transition: border-color 0.3s;
+  box-shadow: 0 4px 16px rgba(47, 62, 52, 0.08);
+}
+.photo-frame:hover { border-color: var(--border-hover); }
+.photo-frame.wide { aspect-ratio: 16/9; }
+.photo-frame.tall { aspect-ratio: 4/3; }
+.photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+.photo-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+
+/* ===== Film Section Divider ===== */
+.divider {
+  display: flex; align-items: center; gap: 1.5rem; margin: 4rem 0 3rem;
+}
+.divider-line { flex: 1; height: 1px; background: var(--border); }
+.divider-text {
+  font-family: var(--serif); font-size: 0.85rem; color: var(--sage);
+  letter-spacing: 3px; white-space: nowrap;
+}
+
+/* ===== Footer ===== */
+.footer {
+  padding: 4rem 3rem; text-align: center; border-top: 1px solid var(--border);
+  margin-top: 4rem;
+}
+.footer-name {
+  font-family: var(--serif); font-size: 1.5rem; color: var(--sage-deep);
+  letter-spacing: 4px; margin-bottom: 1rem;
+}
+.footer-contact {
+  font-size: 0.85rem; color: var(--ink-2); line-height: 2;
+}
+.footer-contact a { color: var(--sage); transition: color 0.3s; }
+.footer-contact a:hover { color: var(--sage-deep); }
+.footer-copy {
+  margin-top: 2rem; font-size: 0.72rem; color: var(--ink-dim);
+  letter-spacing: 1px;
+}
+
+/* ===== Role Badge ===== */
+.role-badge {
+  display: inline-block; font-family: var(--serif); font-size: 0.8rem;
+  color: var(--sage-deep); border: 1px solid var(--sage); border-radius: 4px;
+  padding: 0.18rem 0.65rem; margin-right: 0.5rem; letter-spacing: 1px;
+  background: rgba(74, 93, 77, 0.06);
+}
+
+/* ===== Baidu Link ===== */
+.baidu-link {
+  margin-top: 1rem; font-size: 0.8rem; color: var(--ink-dim);
+  display: flex; align-items: center; gap: 0.5rem;
+  font-family: var(--serif); letter-spacing: 1px;
+}
+.baidu-link a { color: var(--sage); transition: color 0.3s; }
+.baidu-link a:hover { color: var(--sage-deep); }
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .nav { padding: 1rem 1.5rem; }
+  .nav-links { gap: 1rem; }
+  .nav-links a { font-size: 0.75rem; }
+  .section { padding: 4rem 1.5rem; }
+  .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .about-overview-grid { grid-template-columns: 1fr; }
+  .work-body { grid-template-columns: 1fr; gap: 2rem; }
+  .asset-grid.cols-4, .asset-grid.cols-5 { grid-template-columns: repeat(2, 1fr); }
+  .asset-grid.cols-3 { grid-template-columns: repeat(2, 1fr); }
+  .stills-grid.cols-3 { grid-template-columns: repeat(2, 1fr); }
+  .photo-grid-3 { grid-template-columns: 1fr; }
+  .hero h1 { letter-spacing: 4px; }
+}
+
+/* ===== Fade In Animation ===== */
+.fade-in {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ===== Navigation ===== -->
+<nav class="nav">
+  <div class="nav-logo">LUO LEI</div>
+  <div class="nav-links">
+    <a href="#about">个人简介</a>
+    <a href="#aigc">AIGC作品</a>
+    <a href="#drama">剧情短片</a>
+    <a href="#photo">摄影作品</a>
+  </div>
+</nav>
+
+<!-- ===== Hero — PPT 封面照 ===== -->
+<section class="hero">
+  <div class="hero-photo"></div>
+  <div class="hero-mask"></div>
+
+  <span class="hero-corner tl"></span>
+  <span class="hero-corner tr"></span>
+  <span class="hero-corner bl"></span>
+  <span class="hero-corner br"></span>
+  <span class="hero-side l">LUO LEI · PORTFOLIO</span>
+  <span class="hero-side r">FILMMAKER · AIGC · PHOTOGRAPHY</span>
+
+  <div class="hero-inner">
+    <div class="hero-tag">PORTFOLIO</div>
+    <h1>罗磊<span class="accent">.</span></h1>
+    <div class="hero-sub">个人作品集</div>
+    <div class="hero-meta">2024 — 2026</div>
+    <div class="hero-line"></div>
+    <div class="scroll-hint">SCROLL</div>
+  </div>
+</section>
+
+<!-- ===== About ===== -->
+<section class="section" id="about">
+  <div class="section-label">
+    <span class="section-num">00</span>
+    <span class="section-title">个人简介</span>
+    <span class="section-line"></span>
+  </div>
+  <div class="about-grid">
+    <div class="about-photo">
+      <img src="images/slide2_shape0.jpg" alt="罗磊">
+    </div>
+    <div>
+      <h2 class="about-name">罗磊<span class="slash">/</span></h2>
+      <div class="about-info">
+        <div class="about-info-item">
+          <span class="label">本科</span>
+          <span>2018-2022 河南大学民生学院 · 会计学</span>
+        </div>
+        <div class="about-info-item">
+          <span class="label">硕士</span>
+          <span>2024-2027 西北大学 · 戏剧与影视（电影）</span>
+        </div>
+        <div class="about-info-item">
+          <span class="label">邮箱</span>
+          <span>stonesxxl@163.com</span>
+        </div>
+        <div class="about-info-item">
+          <span class="label">电话</span>
+          <span>13782907128</span>
+        </div>
+      </div>
+      <div class="about-overview">
+        <div class="about-overview-title">作品总览</div>
+        <div class="about-overview-grid">
+          <div class="overview-card">
+            <div class="overview-card-num">01</div>
+            <div class="overview-card-title">AIGC作品</div>
+            <div class="overview-card-list">
+              <span class="item">短剧：《The Billionaire's Dead Bride》</span>
+              <span class="item">短剧：《Poor Beast: My God Kick》</span>
+              <span class="item">短剧：《I Bought Your Empire》</span>
+              <span class="item">短剧：《My Ruin: The Broken Heir》</span>
+              <span class="item">短片：《少年出逃》</span>
+              <span class="item">短片：《故事之王》</span>
+            </div>
+          </div>
+          <div class="overview-card">
+            <div class="overview-card-num">02</div>
+            <div class="overview-card-title">剧情短片作品</div>
+            <div class="overview-card-list">
+              <span class="item">《和州青年》制片</span>
+              <span class="item">入选陕西省2025年度重大文化精品项目</span>
+              <span class="item">「种下一部电影」</span>
+              <span class="item">《失衡》导演</span>
+            </div>
+          </div>
+          <div class="overview-card">
+            <div class="overview-card-num">03</div>
+            <div class="overview-card-title">摄影作品</div>
+            <div class="overview-card-list">
+              <span class="item">《青山》《岸边》《隐士》</span>
+              <span class="item">《麋鹿》《嬉水》《飞鸟》</span>
+              <span class="item">《燃烧》...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 01 AIGC Works ===== -->
+<section class="section" id="aigc">
+  <div class="section-label">
+    <span class="section-num">01</span>
+    <span class="section-title">AIGC作品</span>
+    <span class="section-line"></span>
+  </div>
+
+  <div class="divider">
+    <span class="divider-line"></span>
+    <span class="divider-text">短剧作品</span>
+    <span class="divider-line"></span>
+  </div>
+
+  <!-- Drama 1: The Billionaire's Dead Bride -->
+  <div class="work fade-in" id="drama1">
+    <div class="work-header">
+      <div>
+        <div class="work-title">《The Billionaire's Dead Bride》</div>
+        <div class="work-meta">
+          <span class="tag tag-hot">S级解说漫剧爆款</span>
+          <span class="tag tag-type">107,713 hr 内流</span>
+          <span class="tag tag-platform">TikTok</span>
+        </div>
+      </div>
+    </div>
+    <div class="work-body">
+      <div>
+        <div class="work-story-label">故事简介</div>
+        <p class="work-story">百亿酒店继承人塔蒂亚娜遭未婚夫与继妹背叛，被推入深海。绝境中她立誓复仇，却被意大利公爵卢卡救起，以百亿帝国为筹码换取契约婚姻的庇护。她乔装重返名利场，化身玛丽亚公爵夫人步步为营，在假戏真做中与卢卡灵魂交融。当渣男企图吞并产业时，塔蒂亚娜在签约台霸气掉马，用真实身份碾压仇敌。穷途末路的继妹挟持她飙车坠崖，塔蒂亚娜为护卢卡撞向山体，重伤昏迷后奇迹苏醒并怀有身孕。她以双重女王身份肃清残敌，完成权力统治，最终与卢卡在初遇海岸举行世纪婚礼。多年暗恋终成宿命救赎，一切巧合皆是蓄谋已久。</p>
+        <div class="work-link">
+          <a href="https://www.tiktok.com/@shapeofdesirexdrama/video/7649219767949118737" target="_blank">TikTok 链接 →</a>
+        </div>
+      </div>
+      <div class="work-cover">
+        <img src="images/slide3_shape4.jpg" alt="The Billionaire's Dead Bride">
+      </div>
+    </div>
+    <div class="asset-section">
+      <div class="asset-title">人物资产图</div>
+      <div class="asset-grid cols-4">
+        <div class="asset-item"><img src="images/slide4_shape3.png" alt="女主"><span class="label">女主</span></div>
+        <div class="asset-item"><img src="images/slide4_shape4.png" alt="男主"><span class="label">男主</span></div>
+        <div class="asset-item"><img src="images/slide4_shape5.png" alt="女二"><span class="label">女二</span></div>
+        <div class="asset-item"><img src="images/slide4_shape6.png" alt="男二"><span class="label">男二</span></div>
+      </div>
+    </div>
+    <div class="asset-section">
+      <div class="asset-title">场景资产图</div>
+      <div class="asset-grid cols-4">
+        <div class="asset-item"><img src="images/slide5_shape3.jpg" alt="场景1"></div>
+        <div class="asset-item"><img src="images/slide5_shape4.jpg" alt="场景2"></div>
+        <div class="asset-item"><img src="images/slide5_shape5.jpg" alt="场景3"></div>
+        <div class="asset-item"><img src="images/slide5_shape6.jpg" alt="场景4"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drama 2: Poor Beast -->
+  <div class="work fade-in" id="drama2">
+    <div class="work-header">
+      <div>
+        <div class="work-title">《Poor Beast: My God Kick》</div>
+        <div class="work-meta">
+          <span class="tag tag-hot">S级3D漫剧爆款</span>
+          <span class="tag tag-type">55,965 hr 内流</span>
+          <span class="tag tag-platform">TikTok</span>
+        </div>
+      </div>
+    </div>
+    <div class="work-body">
+      <div>
+        <div class="work-story-label">故事简介</div>
+        <p class="work-story">黑人足球天才达里乌斯为支付弟弟的胰岛素费用，必须拿下州联赛冠军与全额奖学金。他遭富家队长泰勒嫉妒与栽赃，又被引路人老米勒背叛，陷入禁赛绝境。华裔校花索菲亚为爱冒险，黑出监控视频当众替他洗冤，自毁社交地位。达里乌斯幡然醒悟，走出多疑心魔。州决赛最后时刻，他面对泰勒的挑衅克制怒火，放弃单干，一记绝妙助攻队友完成绝杀。他打破校史纪录赢得奖学金，弟弟得救。终场哨响，他将MVP奖牌挂在索菲亚颈上，两人拥吻全场，泰勒则因造假黯然离场。</p>
+        <div class="work-link">
+          <a href="https://www.tiktok.com/@aidramalabs_anime2/video/7661917733822467342" target="_blank">TikTok 链接 →</a>
+        </div>
+      </div>
+      <div class="work-cover">
+        <img src="images/slide6_shape3.png" alt="Poor Beast">
+      </div>
+    </div>
+    <div class="asset-section">
+      <div class="asset-title">人物资产图 · 主要角色</div>
+      <div class="asset-grid cols-4">
+        <div class="asset-item"><img src="images/slide7_shape3.png" alt="Darius King"><span class="label">男主 Darius King</span></div>
+        <div class="asset-item"><img src="images/slide7_shape4.png" alt="Sophia Chen"><span class="label">女主 Sophia Chen</span></div>
+        <div class="asset-item"><img src="images/slide7_shape5.png" alt="Tyler Ashford"><span class="label">反派 Tyler Ashford</span></div>
+        <div class="asset-item"><img src="images/slide7_shape6.png" alt="Old Miller"><span class="label">引路人 Old Miller</span></div>
+      </div>
+    </div>
+    <div class="asset-section">
+      <div class="asset-title">人物资产图 · 配角</div>
+      <div class="asset-grid cols-5">
+        <div class="asset-item"><img src="images/slide8_shape0.png" alt="Marcus King"><span class="label">男主弟弟 Marcus King</span></div>
+        <div class="asset-item"><img src="images/slide8_shape1.png" alt="Mr. Ashford"><span class="label">Mr. Ashford</span></div>
+        <div class="asset-item"><img src="images/slide8_shape2.png" alt="Father"><span class="label">男主爸爸</span></div>
+        <div class="asset-item"><img src="images/slide8_shape3.png" alt="Sophia's Father"><span class="label">Sophia's Father</span></div>
+        <div class="asset-item"><img src="images/slide8_shape4.png" alt="Sophia's Mother"><span class="label">Sophia's Mother</span></div>
+      </div>
+    </div>
+    <div class="asset-section">
+      <div class="asset-title">场景资产图</div>
+      <div class="asset-grid cols-4">
+        <div class="asset-item"><img src="images/slide9_shape3.jpg" alt="场景1"></div>
+        <div class="asset-item"><img src="images/slide9_shape4.jpg" alt="场景2"></div>
+        <div class="asset-item"><img src="images/slide9_shape5.jpg" alt="场景3"></div>
+        <div class="asset-item"><img src="images/slide9_shape6.jpg" alt="场景4"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drama 3: I Bought Your Empire -->
+  <div class="work fade-in" id="drama3">
+    <div class="work-header">
+      <div>
+        <div class="work-title">《I Bought Your Empire: The Undercover Queen's Checkmate》</div>
+        <div class="work-meta">
+          <span class="tag tag-hot">S级解说漫剧爆款</span>
+          <span class="tag tag-type">37,067 hr 内流</span>
+          <span class="tag tag-platform">TikTok</span>
+        </div>
+      </div>
+    </div>
+    <div class="work-body">
+      <div>
+        <div class="work-story-label">故事简介</div>
+        <p class="work-story">贵族学院里，托里伪装平庸只为保护闺蜜，却不得不向最痛恨的海王扎克表白引开灾祸。扎克一眼看穿把戏，反向将她拖入地狱，两人在极限推拉中感情升温。就在托里动摇时，她撞破扎克始于赌约的真相，瞬间清醒。生日宴上，她褪去伪装亮出顶级财阀继承人身份，泼酒甩掉扎克，决绝离去。扎克彻底疯魔，商业上绞杀父亲，将千亿资产作嫁妆奉上。最终他心甘情愿戴上忠犬项圈，成为轰动全球的赘婿，完成权力与爱意的极致交托。</p>
+        <div class="work-link">
+          <a href="https://www.tiktok.com/@madisonrogers014/video/7654236256754339086" target="_blank">TikTok 链接 →</a>
+        </div>
+      </div>
+      <div class="work-cover">
+        <img src="images/slide10_shape4.jpg" alt="I Bought Your Empire">
+      </div>
+    </div>
+    <div class="asset-section">
+      <div class="asset-title">人物资产图</div>
+      <div class="asset-grid cols-5">
+        <div class="asset-item"><img src="images/slide11_shape3.png" alt="Harper"><span class="label">女主 Harper</span></div>
+        <div class="asset-item"><img src="images/slide11_shape4.png" alt="Declan"><span class="label">男主 Declan</span></div>
+        <div class="asset-item"><img src="images/slide11_shape5.png" alt="Sienna"><span class="label">Sienna</span></div>
+        <div class="asset-item"><img src="images/slide11_shape6.png" alt="Julian"><span class="label">Julian</span></div>
+        <div class="asset-item"><img src="images/slide11_shape7.png" alt="Stella"><span class="label">Stella</span></div>
+      </div>
+    </div>
+    <div class="asset-section">
+      <div class="asset-title">场景资产图</div>
+      <div class="asset-grid cols-4">
+        <div class="asset-item"><img src="images/slide12_shape3.jpg" alt="场景1"></div>
+        <div class="asset-item"><img src="images/slide12_shape4.jpg" alt="场景2"></div>
+        <div class="asset-item"><img src="images/slide12_shape5.jpg" alt="场景3"></div>
+        <div class="asset-item"><img src="images/slide12_shape6.jpg" alt="场景4"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drama 4: My Ruin -->
+  <div class="work fade-in" id="drama4">
+    <div class="work-header">
+      <div>
+        <div class="work-title">《My Ruin: The Broken Heir》</div>
+        <div class="work-meta">
+          <span class="tag tag-hot">S级仿真人剧爆款</span>
+          <span class="tag tag-type">36,464 hr 内流</span>
+          <span class="tag tag-platform">TikTok</span>
+        </div>
+      </div>
+    </div>
+    <div class="work-body">
+      <div>
+        <div class="work-story-label">故事简介</div>
+        <p class="work-story">达拉斯作为深柜少年，暗恋着总爱戏弄自己的死党格雷森。派对醉酒后他冲动献吻，醒来后悔不已。格雷森却借此"勒索"他留在身边，实则借此掩盖自己同样悸动的心。两人在露营迷路中卸下敌意，建立地下恋情。当竹马科迪表白被撞破，格雷森醋意大发，两人感情升温。但达拉斯母亲突患癌症，他认定自己会拖累格雷森，故意用决绝的恶言推开对方，情绪失控冲向马路。格雷森为救他脊椎重创，亲吻照同时全网曝光，格雷森母亲借机下达禁制令。绝境中达拉斯向家人出柜，意外得到支持，他剃着寸头重返校园，当众泼咖啡碾碎软弱。格雷森撑着助行器现身，甩出母亲出轨铁证逼迫其收回禁令。最终海滩婚礼上，两人跌倒拥吻。一年后大学迎新派对，蜕变后的达拉斯当众宣告爱情主权，完成最震撼的情感收尾。</p>
+        <div class="work-link">
+          <a href="https://www.tiktok.com/@nobadabe64n/video/7657234972738161933" target="_blank">TikTok 链接 →</a>
+        </div>
+      </div>
+      <div class="work-cover">
+        <img src="images/slide13_shape4.jpg" alt="My Ruin">
+      </div>
+    </div>
+    <div class="asset-section">
+      <div class="asset-title">人物资产图</div>
+      <div class="asset-grid cols-5">
+        <div class="asset-item"><img src="images/slide14_shape1.png" alt="Rowan"><span class="label">男主 Rowan</span></div>
+        <div class="asset-item"><img src="images/slide14_shape4.png" alt="Ashton"><span class="label">男主 Ashton</span></div>
+        <div class="asset-item"><img src="images/slide14_shape5.png" alt="Blair"><span class="label">Blair</span></div>
+        <div class="asset-item"><img src="images/slide14_shape6.png" alt="Bryce"><span class="label">Bryce</span></div>
+        <div class="asset-item"><img src="images/slide14_shape7.png" alt="Mother"><span class="label">Rowan's Mother</span></div>
+      </div>
+    </div>
+    <div class="asset-section">
+      <div class="asset-title">场景资产图</div>
+      <div class="asset-grid cols-4">
+        <div class="asset-item"><img src="images/slide15_shape2.jpg" alt="场景1"></div>
+        <div class="asset-item"><img src="images/slide15_shape3.jpg" alt="场景2"></div>
+        <div class="asset-item"><img src="images/slide15_shape4.jpg" alt="场景3"></div>
+        <div class="asset-item"><img src="images/slide15_shape5.jpg" alt="场景4"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Short Films Divider -->
+  <div class="divider">
+    <span class="divider-line"></span>
+    <span class="divider-text">短片作品</span>
+    <span class="divider-line"></span>
+  </div>
+
+  <!-- Short Film 1: 少年出逃 -->
+  <div class="work fade-in" id="film1">
+    <div class="work-header">
+      <div>
+        <div class="work-title">《少年出逃》</div>
+        <div class="work-meta">
+          <span class="role-badge">导演</span>
+          <span class="role-badge">编剧</span>
+          <span class="role-badge">制作</span>
+          <span class="tag tag-type">2025.12</span>
+        </div>
+      </div>
+    </div>
+    <div class="work-body">
+      <div>
+        <div class="work-story-label">故事简介</div>
+        <p class="work-story">本片讲述了农村少年申伟从渴望逃离乡村到承担家庭重担的成长故事。向往大城市生活的申伟，偷偷买票踏上了去往北京的火车。然而，当他抵达北京却被愤怒的父亲告知爷爷已经生病住院。面对突如其来的家庭变故，申伟在医院外的饭馆里向父亲提出辍学打工的决定。最终，申伟和父亲一同坐上了离开小镇农村的火车。</p>
+        <div class="baidu-link">
+          <a href="https://pan.baidu.com/s/1FTGI6fFfHvlFWx5TnmXy_g?pwd=w4is" target="_blank">百度网盘链接</a>
+          <span>· 提取码: w4is</span>
+        </div>
+      </div>
+      <div class="work-cover">
+        <img src="images/slide16_shape4.png" alt="少年出逃">
+      </div>
+    </div>
+    <div class="asset-section">
+      <div class="asset-title">人物资产图</div>
+      <div class="asset-grid cols-2">
+        <div class="asset-item"><img src="images/slide17_shape2.jpg" alt="申伟"><span class="label">主角：申伟</span></div>
+        <div class="asset-item"><img src="images/slide17_shape3.png" alt="申清平"><span class="label">爷爷：申清平</span></div>
+      </div>
+    </div>
+    <div class="asset-section">
+      <div class="asset-title">分镜与制作</div>
+      <div class="stills-grid cols-3">
+        <div class="still-item"><img src="images/slide18_shape0.png" alt="still1"></div>
+        <div class="still-item"><img src="images/slide18_shape4.png" alt="still2"></div>
+        <div class="still-item"><img src="images/slide18_shape2.jpg" alt="still3"></div>
+        <div class="still-item"><img src="images/slide18_shape3.jpg" alt="still4"></div>
+        <div class="still-item"><img src="images/slide18_shape5.png" alt="still5"></div>
+        <div class="still-item"><img src="images/slide18_shape1.jpg" alt="still6"></div>
+      </div>
+      <div class="prod-notes">
+        <p>根据故事大纲，运用 <strong>GPT</strong> 及 <strong>Deepseek</strong> 生成剧本和分镜头脚本，然后进行生成分镜提示词，最后进行人工修改润色。运用 <strong>Lovart</strong> 当中的 Nano banana Pro 进行生成人物形象、场景图、以及必要的分镜图；运用 <strong>即梦 Seedance 2.0</strong> 以及 <strong>即梦 3.0 omni</strong> 进行生成视频，以及运用 <strong>SUNO</strong> 生成原创音乐。最后精剪并调整相关人物音色不一致问题完成此片。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Short Film 2: 故事之王 -->
+  <div class="work fade-in" id="film2">
+    <div class="work-header">
+      <div>
+        <div class="work-title">《故事之王》</div>
+        <div class="work-meta">
+          <span class="role-badge">制作</span>
+          <span class="tag tag-type">2024.09</span>
+        </div>
+      </div>
+    </div>
+    <div class="work-body">
+      <div>
+        <div class="work-story-label">故事简介</div>
+        <p class="work-story">三位编剧在公司会议室争论三千万投资的项目方案——他们的策划已被否决八次，今夜必须统一。阴柔男先讲了一个古装恐怖故事：金吾卫小帅发现长公主与鬼物相伴，为救她卷进十五年前的悬案；大壮则讲了一个浪子回头的爱情故事：销售炮王追求女博士，历经误会最终英雄救美；拽姐最后讲了一个女性搏击复仇故事：农村女孩靠"五情拳"一路报仇，打穿搏击行业的黑暗阴谋。三个故事讲完，三人互相拆穿——阴柔男把自己投射为渴望被拯救的小美，大壮写的是渴望被救赎的自己，拽哥则借女主宣泄被背叛的创伤。吵到激烈处，三人扭打成一团，摔倒在地。墙上一行字浮现：《故事之王》。这并非关于哪个故事最好，而是关于讲故事的人如何在故事中暴露自己最深层的欲望与伤痕。</p>
+        <div class="baidu-link">
+          <a href="https://pan.baidu.com/s/10hQUg6QTqIOVVMg5bdpdJA?pwd=f5fg" target="_blank">百度网盘链接</a>
+          <span>· 提取码: f5fg</span>
+        </div>
+      </div>
+      <div class="work-cover">
+        <img src="images/slide19_shape3.jpg" alt="故事之王">
+      </div>
+    </div>
+    <div class="asset-section">
+      <div class="asset-title">分镜与制作</div>
+      <div class="stills-grid cols-3">
+        <div class="still-item"><img src="images/slide20_shape2.jpg" alt="still1"></div>
+        <div class="still-item"><img src="images/slide20_shape3.jpg" alt="still2"></div>
+        <div class="still-item"><img src="images/slide20_shape6.jpg" alt="still3"></div>
+        <div class="still-item"><img src="images/slide20_shape4.jpg" alt="still4"></div>
+        <div class="still-item"><img src="images/slide20_shape5.jpg" alt="still5"></div>
+        <div class="still-item"><img src="images/slide20_shape7.jpg" alt="still6"></div>
+      </div>
+      <div class="prod-notes">
+        <p>前期通过原创剧本内容进行运用 <strong>GPT</strong> 生成分镜头脚本以及英文提示词，然后进行人工润色调整；中期运用 <strong>Midjourney</strong> 进行生图调整，再运用 <strong>可灵</strong> 进行图生视频；后期加入真人拍摄进行配音和剪辑调色完成此片。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 02 Drama Shorts ===== -->
+<section class="section" id="drama">
+  <div class="section-label">
+    <span class="section-num">02</span>
+    <span class="section-title">剧情短片作品</span>
+    <span class="section-line"></span>
+  </div>
+
+  <!-- 和州青年 -->
+  <div class="work fade-in" id="drama-film1">
+    <div class="work-header">
+      <div>
+        <div class="work-title">《和州青年》</div>
+        <div class="work-meta">
+          <span class="role-badge">制片</span>
+          <span class="tag tag-type">2026.04</span>
+          <span class="tag tag-hot">入选陕西省2025年度重大文化精品项目「种下一部电影」</span>
+        </div>
+      </div>
+    </div>
+    <div class="work-body">
+      <div>
+        <div class="work-story-label">故事简介</div>
+        <p class="work-story">陈和州在和州帮父亲守超市，超市生意差，父亲四处托人给他相亲，想让他成家，他全部推掉。小孟是他游戏里认识的网友，顺着他发的定位找过来，说自己没钱回去，想在他这里待几天。陈和州让她住楼上，带她去了江边和游乐场。父亲见小孟勤快，以为两人有进展，带她一起去参加亲戚卜龙的婚宴。婚宴上小孟父母突然赶来，当众拽她回家。小孟母亲喊陈和州拐骗未成年人，父亲要说法，亲戚围上来七嘴八舌。陈和州在桥上被所有人堵住，说不清楚，翻过栏杆跳进江里——水只到胸口，泥浆满身。小孟在桥上笑出来，陈和州站在水里也笑了。他从水里出来回超市，拧亮了坏掉的那根灯管，拉下卷帘门。</p>
+      </div>
+      <div class="work-cover">
+        <img src="images/hezhou_poster_v3.png" alt="和州青年">
+      </div>
+    </div>
+    <div class="asset-section">
+      <div class="asset-title">剧照</div>
+      <div class="stills-grid cols-3">
+        <div class="still-item"><img src="images/slide22_shape0.jpg" alt="still1"></div>
+        <div class="still-item"><img src="images/slide22_shape1.jpg" alt="still2"></div>
+        <div class="still-item"><img src="images/slide22_shape2.jpg" alt="still3"></div>
+        <div class="still-item"><img src="images/slide22_shape3.jpg" alt="still4"></div>
+        <div class="still-item"><img src="images/slide22_shape4.jpg" alt="still5"></div>
+        <div class="still-item"><img src="images/slide22_shape5.jpg" alt="still6"></div>
+      </div>
+    </div>
+    <div class="asset-section">
+      <div class="asset-title">项目职责与制片工作</div>
+      <div class="stills-grid cols-3" style="margin-bottom:1.5rem;">
+        <div class="still-item"><img src="images/slide23_shape0.png" alt="photo1"></div>
+        <div class="still-item"><img src="images/slide23_shape1.png" alt="photo2"></div>
+        <div class="still-item"><img src="images/slide23_shape2.png" alt="photo3"></div>
+      </div>
+      <div class="prod-notes">
+        <p><strong>项目职责：</strong>前期负责主创建组与堪景统筹（赴安徽马鞍山实地确认拍摄地），制定总体拍摄计划并完成全盘预算编制。中期统筹现场拍摄进度，协调各部门运作及当地外联事宜；严格执行成本控制与全组后勤安全保障。后期监督制作进度，并独立完成全剧组的财务对账、报销审批及项目最终的财务结算与归档。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 失衡 -->
+  <div class="work fade-in" id="drama-film2">
+    <div class="work-header">
+      <div>
+        <div class="work-title">《失衡》</div>
+        <div class="work-meta">
+          <span class="role-badge">导演</span>
+          <span class="tag tag-type">2025.06</span>
+        </div>
+      </div>
+    </div>
+    <div class="work-body">
+      <div>
+        <div class="work-story-label">故事简介</div>
+        <p class="work-story">尘肺病晚期的老丁独居，儿子丁荣不断索要巨额彩礼，视姐姐丁兰为提款机。老丁借家宴召回五年未归的女儿，席间再次忽视其螃蟹过敏，如同当年漠视她的求学渴望。当老丁摊开诊断书与借款要求，丁兰面对被奖状遮盖的全家福，提出十万买断亲情。丁兰深夜工作时接到父亲死讯，签死亡证明时发现母亲遗物金项链——老丁迟来的忏悔。她将项链留在父亲遗照前离开。公交车启动，弟弟仍在索钱，丁兰拉黑号码。尘肺病父亲的死未能唤醒吸血儿子，却让被牺牲的女儿挣脱了血缘枷锁，远去的故乡成为她人生重启的起点。</p>
+      </div>
+      <div class="work-cover">
+        <img src="images/slide24_shape1.jpg" alt="失衡">
+      </div>
+    </div>
+    <div class="asset-section">
+      <div class="asset-title">剧照</div>
+      <div class="stills-grid cols-2">
+        <div class="still-item"><img src="images/slide25_shape0.png" alt="still1"></div>
+        <div class="still-item"><img src="images/slide25_shape1.png" alt="still2"></div>
+        <div class="still-item"><img src="images/slide25_shape2.jpg" alt="still3"></div>
+        <div class="still-item"><img src="images/slide25_shape6.png" alt="still4"></div>
+      </div>
+    </div>
+    <div class="asset-section">
+      <div class="asset-title">导演阐述</div>
+      <div class="prod-notes">
+        <p><strong>制作规模与空间局限：</strong>作为一部小成本制作，全片场景严格限定于室内，这反倒促使我们在视觉方案上做出精准取舍。灯光系统以实景有源光源为基础，辅以一套轻量化组合——120B作为主光，搭配板灯营造环境层次，45cm柔光箱用于面部细腻补光，在有限预算内实现了可控的影调质感。</p>
+        <p><strong>"日拍夜"的务实拍摄：</strong>受制于周期与成本，夜戏场景并未采用复杂的滤镜或调色流程，而是通过物理遮光手段实现现场控光，后期辅以降噪处理，在效率与效果之间找到了折中路径。</p>
+        <p><strong>非职业表演：</strong>演员均为素人出身，但我们在前期做了充分准备。多轮剧本围读建立角色共识，并组织集体排练打磨对手戏节奏。正式开拍时，反倒有极高的效率。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 03 Photography ===== -->
+<section class="section" id="photo">
+  <div class="section-label">
+    <span class="section-num">03</span>
+    <span class="section-title">摄影作品</span>
+    <span class="section-line"></span>
+  </div>
+
+  <div class="photo-section fade-in">
+    <div class="photo-header">
+      <span class="photo-title">《岸边》</span>
+      <span class="photo-meta">iPhone 8plus · 55mm · f2.8</span>
+    </div>
+    <div class="photo-frame wide">
+      <img src="images/slide26_shape1.jpg" alt="岸边">
+    </div>
+  </div>
+
+  <div class="photo-section fade-in">
+    <div class="photo-header">
+      <span class="photo-title">《隐士》</span>
+      <span class="photo-meta">iPhone 8plus · 35mm · F1.78</span>
+    </div>
+    <div class="photo-frame wide">
+      <img src="images/slide27_shape0.png" alt="隐士">
+    </div>
+  </div>
+
+  <div class="photo-section fade-in">
+    <div class="photo-header">
+      <span class="photo-title">《麋鹿》</span>
+      <span class="photo-meta">Sony a6300 · 22mm · f5.6</span>
+    </div>
+    <div class="photo-frame wide">
+      <img src="images/slide28_shape0.jpg" alt="麋鹿">
+    </div>
+  </div>
+
+  <div class="photo-section fade-in">
+    <div class="photo-header">
+      <span class="photo-title">《嬉水》</span>
+      <span class="photo-meta">Sony a6300 · 24mm · f2.8</span>
+    </div>
+    <div class="photo-frame wide">
+      <img src="images/slide29_shape0.png" alt="嬉水">
+    </div>
+  </div>
+
+  <div class="photo-section fade-in">
+    <div class="photo-header">
+      <span class="photo-title">《飞鸟》</span>
+      <span class="photo-meta">iPhone 8plus · 56mm · f2.8</span>
+    </div>
+    <div class="photo-grid-3">
+      <div class="photo-frame tall"><img src="images/slide30_shape0.jpg" alt="飞鸟1"></div>
+      <div class="photo-frame tall"><img src="images/slide30_shape1.jpg" alt="飞鸟2"></div>
+      <div class="photo-frame tall"><img src="images/slide30_shape2.jpg" alt="飞鸟3"></div>
+    </div>
+  </div>
+
+  <div class="photo-section fade-in">
+    <div class="photo-header">
+      <span class="photo-title">《燃烧》</span>
+      <span class="photo-meta">Sony a6300 · 82mm · f5.6</span>
+    </div>
+    <div style="display:grid; grid-template-columns: 2fr 1fr; gap: 1rem;">
+      <div class="photo-frame" style="aspect-ratio: 16/10;"><img src="images/slide31_shape0.jpg" alt="燃烧1"></div>
+      <div style="display:flex; flex-direction:column; gap:1rem;">
+        <div class="photo-frame" style="aspect-ratio: 16/9;"><img src="images/slide31_shape1.jpg" alt="燃烧2"></div>
+        <div class="photo-frame" style="aspect-ratio: 16/9;"><img src="images/slide31_shape2.jpg" alt="燃烧3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Closing image -->
+  <div class="photo-section fade-in" style="margin-top: 3rem;">
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+      <div class="photo-frame" style="aspect-ratio: 3/4;"><img src="images/slide32_shape1.jpg" alt="end1"></div>
+      <div style="display:flex; flex-direction:column; gap:1rem;">
+        <div class="photo-frame" style="aspect-ratio: 3/2;"><img src="images/slide32_shape2.jpg" alt="end2"></div>
+        <div class="photo-frame" style="aspect-ratio: 3/2;"><img src="images/slide32_shape0.jpg" alt="end3"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+  <div class="footer-name">罗磊 · LUO LEI</div>
+  <div class="footer-contact">
+    <div>邮箱：<a href="mailto:stonesxxl@163.com">stonesxxl@163.com</a></div>
+    <div>电话：<a href="tel:13782907128">13782907128</a></div>
+    <div>西北大学 · 戏剧与影视（电影）· 硕士</div>
+  </div>
+  <div class="footer-copy">PORTFOLIO · 2024 — 2026 · All Rights Reserved</div>
+</footer>
+
+<script>
+// Intersection Observer for fade-in animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Nav 滚动切换：超过 Hero 时切换到米底墨青字态
+const nav = document.querySelector('.nav');
+const hero = document.querySelector('.hero');
+function updateNav() {
+  const heroBottom = hero.getBoundingClientRect().bottom;
+  if (heroBottom < 80) {
+    nav.classList.add('scrolled');
+  } else {
+    nav.classList.remove('scrolled');
+  }
+}
+window.addEventListener('scroll', updateNav, { passive: true });
+window.addEventListener('resize', updateNav);
+updateNav();
+</script>
+
+</body>
+</html>
